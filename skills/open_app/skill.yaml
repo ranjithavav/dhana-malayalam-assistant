@@ -1,0 +1,19 @@
+id: open_app
+name: ആപ്പ് തുറക്കുക
+enabled: true
+handler: handler.py
+phrases:
+- നോട്ട്പാഡ് തുറക്കൂ
+- notepad തുറക്കൂ
+- കാൽക്കുലേറ്റർ തുറക്കൂ
+- calculator തുറക്കൂ
+- പെയിന്റ് തുറക്കൂ
+- ഫയലുകൾ തുറക്കൂ
+- സെറ്റിംഗ്സ് തുറക്കൂ
+- തുറക്കൂ
+- open notepad
+- open calculator
+- notepad open cheyyu
+- calculator thurakku
+- thurakku
+responses: []

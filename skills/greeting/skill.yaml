@@ -1,0 +1,20 @@
+id: greeting
+name: അഭിവാദ്യം
+enabled: true
+handler: handler.py
+phrases:
+- ഹലോ
+- നമസ്കാരം
+- ഹായ്
+- സുപ്രഭാതം
+- ഗുഡ് മോർണിംഗ്
+- hello
+- hi
+- namaskaram
+- good morning
+- good evening
+- good afternoon
+- helo
+responses:
+- '{greet}! ഞാൻ എങ്ങനെയാണു സഹായിക്കേണ്ടത്?'
+- '{greet}! പറയൂ, ഞാൻ എന്ത് ചെയ്യണം?'

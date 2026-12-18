@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e5c4a">
+  <title>ധന · Dhana</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <span class="brand-ml">ധന</span>
+        <span class="brand-en">Dhana · മലയാളം സഹായി</span>
+      </div>
+      <div class="row">
+        <button type="button" class="admin-link" id="settings-btn" aria-expanded="false" aria-controls="settings">ക്രമീകരണം</button>
+        <a class="admin-link" href="/admin" title="Admin">Admin</a>
+      </div>
+    </header>
+
+    <section class="settings hidden" id="settings" aria-label="Settings">
+      <label>ശബ്ദം (Voice)
+        <select id="voice"></select>
+      </label>
+      <label>വേഗത (Speed) <output id="speed-val">1.0×</output>
+        <input type="range" id="speed" min="0.8" max="1.3" step="0.05" value="1">
+      </label>
+      <label class="check"><input type="checkbox" id="autoplay" checked> മറുപടി ഉറക്കെ വായിക്കുക (Speak replies)</label>
+      <label class="check"><input type="checkbox" id="show-heard" checked> കേട്ടത് കാണിക്കുക (Show what Dhana heard)</label>
+      <div class="wake-set" id="wake-set" hidden>
+        <label class="check"><input type="checkbox" id="wake"> "ഹേ ധന" കേട്ടാൽ ഉണരുക (Wake on "Hey Dhana")</label>
+        <label>സംവേദനക്ഷമത (Sensitivity)
+          <select id="wake-sens">
+            <option value="low">കുറവ് — തെറ്റായി ഉണരില്ല (Low)</option>
+            <option value="normal">സാധാരണ (Normal)</option>
+            <option value="high">കൂടുതൽ — ദൂരെ നിന്നും കേൾക്കും (High)</option>
+          </select>
+        </label>
+        <p class="small" id="wake-note"></p>
+      </div>
+    </section>
+
+    <section class="stage" aria-live="polite">
+      <button type="button" class="orb" id="orb" data-state="idle" aria-label="സംസാരിക്കാൻ അമർത്തുക (Tap to speak)"><span class="eyes" aria-hidden="true"><span class="eye l"></span><span class="eye r"></span></span></button>
+      <p class="status" id="status">ലോഡ് ചെയ്യുന്നു…</p>
+    </section>
+
+    <main class="chat" id="chat" aria-label="Conversation">
+      <div class="hint" id="hint">
+        <p>ഉദാഹരണങ്ങൾ:</p>
+        <div class="chips">
+          <button type="button" class="chip">സമയം എത്രയായി</button>
+          <button type="button" class="chip">innathe date entha</button>
+          <button type="button" class="chip">നീ ആരാണ്</button>
+          <button type="button" class="chip">sukhamano</button>
+          <button type="button" class="chip">ഇന്നത്തെ പഞ്ചാംഗം</button>
+          <button type="button" class="chip">romantic songs vekku</button>
+        </div>
+      </div>
+    </main>
+
+    <div class="player" id="player" hidden aria-label="Music">
+      <span class="pl-note" aria-hidden="true">♪</span>
+      <div class="pl-info"><span id="pl-title"></span><span id="pl-sub"></span></div>
+      <button type="button" id="pl-prev" aria-label="Previous song">⏮</button>
+      <button type="button" id="pl-toggle" aria-label="Pause">❚❚</button>
+      <button type="button" id="pl-next" aria-label="Next song">⏭</button>
+      <button type="button" id="pl-stop" aria-label="Stop music">■</button>
+    </div>
+
+    <form class="composer" id="composer" autocomplete="off">
+      <button type="button" id="mic" class="mic" aria-label="സംസാരിക്കുക (Speak)" title="Speak (hold Space)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 1 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6.5-3.5a.9.9 0 1 0-1.8 0 4.7 4.7 0 0 1-9.4 0 .9.9 0 1 0-1.8 0 6.5 6.5 0 0 0 5.6 6.4V20H9a.9.9 0 1 0 0 1.8h6a.9.9 0 1 0 0-1.8h-2.1v-2.1a6.5 6.5 0 0 0 5.6-6.4Z"/></svg>
+      </button>
+      <input id="input" type="text" maxlength="500" placeholder="ടൈപ്പ് ചെയ്യൂ… (Malayalam / Manglish)" aria-label="Message">
+      <button type="submit" id="send" aria-label="Send">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 20.5 3.6c.6-.3 1.2.3.9.9L13.5 22c-.3.6-1.2.5-1.3-.2l-1.5-7.2-7.2-1.5c-.7-.1-.8-1-.2-1.3Z"/></svg>
+      </button>
+    </form>
+    <p class="credit" id="credit"></p>
+  </div>
+  <script src="/static/wake.js"></script>
+  <script src="/static/music.js"></script>
+  <script src="/static/eyes.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+id: music
+name: പാട്ട്
+enabled: true
+handler: handler.py
+patterns:
+- (പാട്ട്|പാട്ടുകൾ|ഗാനം|ഗാനങ്ങൾ|സംഗീതം|മ്യൂസിക്)\S*\s+(വെക്ക|വയ്ക്ക|വെയ്ക്ക|ഇട|കേൾപ്പിക്ക|പ്ലേ|നിർത്ത|നിറുത്ത|മാറ്റ)
+- (paatt|patt|paat|song|music)\w*\s+(vekk|veykk|vaykk|id|play|nirth|niruth|stop|matt|change|kelp)
+- ^(play|pause|resume|stop music|next song|previous song)\b
+- (sound|volume|saund|ശബ്ദം|വോള്യം|സൗണ്ട്)\S*\s+(koott|kootu|kurakk|kuraykk|kurach|കൂട്ട|കുറയ്ക്ക|കുറക്ക|കുറച്ച|up|down|increase|decrease)
+phrases:
+  ml: [പാട്ട് വെക്കൂ, ഒരു പാട്ട് വെക്കൂ, പ്രണയ ഗാനങ്ങൾ വെക്കൂ, ഭക്തിഗാനങ്ങൾ വെക്കൂ, കുട്ടികളുടെ പാട്ട് വെക്കൂ,
+       പാട്ട് കേൾക്കണം, പാട്ട് നിർത്തൂ, പാട്ട് ഒന്ന് നിർത്തിവെക്കൂ, പാട്ട് തുടരൂ, അടുത്ത പാട്ട്, വേറെ പാട്ട് വെക്കൂ,
+       മുമ്പത്തെ പാട്ട്, ശബ്ദം കൂട്ടൂ, ശബ്ദം കുറയ്ക്കൂ, ഏതൊക്കെ പാട്ടുകൾ ഉണ്ട്, സംഗീതം വെക്കൂ]
+  manglish: [paattu vekku, oru pattu vekku, romantic songs vekku, bhakthiganam vekku, kuttikalude pattu vekku,
+             pattu kelkkanam, pattu nirthu, music stop, pattu pause cheyyu, pattu thudaru, adutha pattu, next song,
+             vere pattu vekku, previous song, sound koottu, sound kurakku, volume koottu, volume kurakku, volume up, volume down, ethokke pattukal undu, play music,
+             play romantic songs, play devotional songs, play kids songs, stop the music]
+responses:
+  - "{say}"

@@ -1,0 +1,17 @@
+id: panchangam
+name: പഞ്ചാംഗം
+enabled: true
+handler: handler.py
+phrases:
+  ml: [ഇന്നത്തെ പഞ്ചാംഗം, പഞ്ചാംഗം പറയൂ, ഇന്ന് ഏത് നാൾ, ഇന്നത്തെ നാൾ ഏതാണ്, ഇന്നത്തെ നക്ഷത്രം, ഇന്ന് ഏത് നക്ഷത്രം,
+       നാളത്തെ നക്ഷത്രം, നാളെ ഏത് നാൾ, ഇന്നത്തെ തിഥി, ഇന്ന് ഏത് തിഥി, രാഹുകാലം എപ്പോൾ, ഇന്നത്തെ രാഹുകാലം,
+       ഗുളികകാലം എപ്പോൾ, മലയാള മാസം ഏതാണ്, ഇന്ന് മലയാളം തീയതി എത്ര, കൊല്ലവർഷം എത്ര, ഇത് ഏത് മലയാള മാസം,
+       സൂര്യോദയം എപ്പോൾ, സൂര്യാസ്തമയം എപ്പോൾ, അടുത്ത പൗർണ്ണമി എന്നാണ്, അമാവാസി എന്നാണ്, കറുത്തവാവ് എന്നാണ്,
+       വെളുത്തവാവ് എന്നാണ്, അടുത്ത ഏകാദശി എന്നാണ്]
+  manglish: [innathe panchangam, panchangam parayu, innu ethu naal, innathe naal ethanu, innathe nakshatram, naale ethu naal,
+             innathe thithi, rahu kalam eppol, innathe rahukalam, malayalam masam ethanu, innathe malayalam date,
+             kollavarsham ethra, sunrise eppol, sunset time, pournami ennanu, amavasi ennanu, ekadashi ennanu,
+             today's panchangam, what is today's star, when is rahu kalam, next full moon,
+             adutha pournami eppol, adutha amavasi eppol]
+responses:
+  - "{say}"

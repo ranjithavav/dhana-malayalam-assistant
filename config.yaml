@@ -1,0 +1,48 @@
+server:
+  host: 0.0.0.0
+  port: 8443
+
+assistant:
+  name: ധന
+  # Said when nothing matches well enough
+  not_understood:
+    - ക്ഷമിക്കണം, എനിക്ക് മനസ്സിലായില്ല. ഒന്നുകൂടി പറയാമോ?
+    - മനസ്സിലായില്ല. വേറൊരു രീതിയിൽ ചോദിക്കാമോ?
+  # Said when the user only calls the name ("ധന", "Hey Dhana")
+  listening:
+    - പറയൂ, ഞാൻ കേൾക്കുന്നുണ്ട്.
+    - എന്തോ? പറഞ്ഞോളൂ.
+
+voice:
+  default: thara          # thara | arjun
+  speed: 1.0              # 0.7 .. 1.4
+  device: cuda            # cuda | cpu
+
+asr:
+  model: medium           # medium (fast) | large (more accurate, heavier; optional download)
+  device: cuda
+  compute_type: float16   # float16 measured fastest on RTX 3050 (~0.7 s per question)
+  beam_size: 1            # 1 = fastest; 2-5 gave the same text in tests, only slower
+  max_seconds: 20         # longest single recording accepted
+
+matching:                 # Dhana refuses rather than guesses; see dhana/nlu/matcher.py
+  strong_fuzzy: 0.85      # spelling match this close is accepted on its own
+  use_embeddings: true    # paraphrase matching (multilingual-e5-small)
+  meaning_min: 0.95       # meaning match accepted on its own only when this sure...
+  meaning_gap: 0.02       # ...and this far ahead of the next skill
+  agree_fuzzy: 0.80       # a weaker spelling match (>= this) is accepted if the meaning model
+  agree_min: 0.92         #   picks the same skill with at least this score
+  min_confidence: 0.72    # only used when the paraphrase model is off
+
+skills:
+  timeout_seconds: 5
+
+wakeword:                 # "Hey Dhana"
+  enabled: true
+  sensitivity: normal     # default for new browsers: low | normal | high (each browser can change it in Settings)
+  max_server_streams: 6   # devices that cannot run the detector themselves stream audio to the server
+
+panchangam:               # place used for sunrise, Rahu kalam, Gulika, Yamagandam (all times IST)
+  place: Thrissur
+  lat: 10.5276
+  lon: 76.2144

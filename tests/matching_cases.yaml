@@ -1,0 +1,78 @@
+# Matching test set: questions worded differently from the skill phrases.
+# expect: skill id, or null when Dhana must say "I didn't understand" (never guess).
+# Run:  .venv\Scripts\python.exe tests\eval_matching.py
+cases:
+  # time_now
+  - {q: "ഇപ്പോൾ എത്ര മണിയായി", expect: time_now}
+  - {q: "സമയം ഒന്ന് പറയാമോ", expect: time_now}
+  - {q: "ippo ethra mani aayi", expect: time_now}
+  - {q: "time onnu parayamo", expect: time_now}
+  - {q: "ടൈം എത്രയായി", expect: time_now}
+  - {q: "what's the time now", expect: time_now}
+  # date_today
+  - {q: "ഇന്നത്തെ ദിവസം ഏതാണ്", expect: date_today}
+  - {q: "ഇന്ന് തീയതി എത്രയാ", expect: date_today}
+  - {q: "innathe theeyathi parayu", expect: date_today}
+  - {q: "today which day", expect: date_today}
+  # about_dhana
+  - {q: "നിങ്ങളുടെ പേരെന്താണ്", expect: about_dhana}
+  - {q: "താങ്കൾ ആരാണ്", expect: about_dhana}
+  - {q: "ninte name entha", expect: about_dhana}
+  # how_are_you
+  - {q: "സുഖം തന്നെയല്ലേ", expect: how_are_you}
+  - {q: "എന്തുണ്ട് വിശേഷം", expect: how_are_you}
+  - {q: "sugamano", expect: how_are_you}
+  - {q: "how are you doing", expect: how_are_you}
+  # thanks / goodbye / greeting
+  - {q: "ഒരുപാട് നന്ദി", expect: thanks}
+  - {q: "thank you so much", expect: thanks}
+  - {q: "നന്ദിയുണ്ട്", expect: thanks}
+  - {q: "പിന്നെ കാണാം ട്ടോ", expect: goodbye}
+  - {q: "ok bye", expect: goodbye}
+  - {q: "ശരി ബൈ", expect: goodbye}
+  - {q: "good morning dhana", expect: greeting}
+  - {q: "നമസ്കാരം ധന", expect: greeting}
+  # calculator
+  - {q: "മുപ്പത് ഗുണം മൂന്ന് എത്ര", expect: calculator}
+  - {q: "12 times 12", expect: calculator}
+  - {q: "അമ്പത് കൂട്ടിയാൽ ഇരുപത് എത്ര", expect: calculator}
+  - {q: "irupathu gunam randu", expect: calculator}
+  # reminder
+  - {q: "ഇരുപത് മിനിറ്റ് കഴിഞ്ഞ് എന്നെ ഓർമ്മിപ്പിക്കണം", expect: reminder}
+  - {q: "oru manikkoor kazhinju ormippikkanam", expect: reminder}
+  - {q: "remind me after 15 minutes", expect: reminder}
+  # system_info
+  - {q: "ബാറ്ററി ചാർജ് എത്ര ശതമാനം ഉണ്ട്", expect: system_info}
+  - {q: "battery charge ethra", expect: system_info}
+  - {q: "എത്ര സ്റ്റോറേജ് ബാക്കിയുണ്ട്", expect: system_info}
+  # open_app
+  - {q: "നോട്ട്പാഡ് ഒന്ന് തുറക്കാമോ", expect: open_app}
+  - {q: "calculator open aakku", expect: open_app}
+  - {q: "paint thurakku", expect: open_app}
+  # things Dhana cannot do -> must NOT match anything
+  - {q: "ഇന്ന് മഴ പെയ്യുമോ", expect: null}
+  - {q: "നാളെ കാലാവസ്ഥ എങ്ങനെ", expect: null}
+  - {q: "ഒരു പാട്ട് പാടൂ", expect: music}
+  - {q: "book a train ticket", expect: null}
+  - {q: "ente phone evide", expect: null}
+  - {q: "പ്രധാനമന്ത്രി ആരാണ്", expect: null}
+  - {q: "ഇന്ന് എന്ത് കഴിക്കണം", expect: null}
+  - {q: "ലൈറ്റ് ഓഫ് ആക്കൂ", expect: null}
+  - {q: "play some music", expect: music}
+  - {q: "what is the capital of india", expect: null}
+  - {q: "ചായ ഉണ്ടാക്കാമോ", expect: null}
+  - {q: "നിനക്ക് എത്ര വയസ്സായി", expect: null}
+  # panchangam
+  - {q: "ഇന്ന് ഏത് നക്ഷത്രമാണ്", expect: panchangam}
+  - {q: "innathe naal entha", expect: panchangam}
+  - {q: "രാഹുകാലം ഇന്ന് എപ്പോഴാണ്", expect: panchangam}
+  - {q: "ഇപ്പോൾ ഏത് മലയാള മാസമാണ്", expect: panchangam}
+  - {q: "next pournami eppozha", expect: panchangam}
+  # music
+  - {q: "പ്രണയ ഗാനങ്ങൾ വെക്കൂ", expect: music}
+  - {q: "bhakthiganangal kelkkanam", expect: music}
+  - {q: "പാട്ട് നിർത്ത്", expect: music}
+  - {q: "volume kurakku", expect: music}
+  - {q: "vere oru pattu vekku", expect: music}
+  - {q: "ഒരു സിനിമ കാണിക്കൂ", expect: null}
+  - {q: "car evide park cheyyanam", expect: null}

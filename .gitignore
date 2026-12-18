@@ -1,0 +1,34 @@
+# ---- Python / tools ----
+.venv/
+__pycache__/
+*.pyc
+tools/
+
+# ---- downloaded models (scripts/download_models.py fetches them) ----
+models/
+
+# ---- personal data: never pushed ----
+# admin password hash, secret key, history, voice cache, wake-word recordings
+data/
+logs/
+# certificates and private keys
+certs/
+config.local.yaml
+.claude/
+
+# your own question-and-answer collections (Admin -> Q&A)
+skills/qa/*
+!skills/qa/.gitkeep
+
+# your songs: only the folder layout is shared
+music/**
+!music/README.txt
+!music/*/
+!music/*/.gitkeep
+
+# editors / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

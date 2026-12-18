@@ -1,0 +1,10 @@
+id: date_today
+name: ഇന്നത്തെ തീയതി
+enabled: true
+handler: handler.py
+phrases:
+  ml: [ഇന്ന് എത്രാം തീയതി, ഇന്നത്തെ ദിവസം, ഇന്ന് ഏത് ദിവസമാണ്, ഇന്നത്തെ തീയതി എന്താണ്, ഇന്ന് ഏത് ദിവസം, ഇന്ന് എന്ത് ദിവസമാണ്, ഇന്ന് ഏതാ ആഴ്ച]
+  manglish: [innu ethram theeyathi, innathe date entha, innu enthu divasam, innu ethu day, what is the date today, today date, what day is it]
+responses:
+  - ഇന്ന് {date}, {weekday}.
+  - "{weekday}, {date} ആണ് ഇന്ന്."

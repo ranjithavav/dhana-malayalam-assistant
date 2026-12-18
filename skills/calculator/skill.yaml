@@ -1,0 +1,27 @@
+id: calculator
+name: കണക്ക്
+enabled: true
+handler: handler.py
+patterns:
+- \d+(\.\d+)?\s*(x|into|times|plus|minus|divided by|multiplied by|[+*/×÷])\s*\d+
+- \S+\s+(ഗുണം|ഗുണിച്ചാൽ|കൂട്ടിയാൽ|കൂട്ടണം|കുറച്ചാൽ|ഹരിച്ചാൽ|പ്ലസ്|മൈനസ്)\s+\S+
+phrases:
+- ഇരുപത്തഞ്ച് ഗുണം നാല്
+- പത്ത് കൂട്ടണം അഞ്ച്
+- നൂറ് കുറച്ചാൽ മുപ്പത്
+- അമ്പത് ഹരിച്ചാൽ അഞ്ച്
+- ഗുണം
+- ഗുണിച്ചാൽ
+- കൂട്ടിയാൽ
+- കുറച്ചാൽ
+- ഹരിച്ചാൽ
+- 25 into 4
+- 10 plus 5
+- 100 minus 30
+- 50 divided by 5
+- pathu koottiyal anju
+- gunam
+- what is 25 times 4
+- മൈനസ്
+- പ്ലസ്
+responses: []

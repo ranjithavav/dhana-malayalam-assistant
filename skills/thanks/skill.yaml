@@ -1,0 +1,10 @@
+id: thanks
+name: നന്ദി
+enabled: true
+phrases:
+  ml: [നന്ദി, വളരെ നന്ദി, താങ്ക്സ്, താങ്ക് യൂ]
+  manglish: [nanni, valare nanni, thanks, thank you, thanku]
+responses:
+  - സന്തോഷം!
+  - ഓ, അത് സാരമില്ല.
+  - എപ്പോൾ വേണമെങ്കിലും വിളിച്ചോളൂ.

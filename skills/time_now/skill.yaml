@@ -1,0 +1,10 @@
+id: time_now
+name: സമയം
+enabled: true
+handler: handler.py
+phrases:
+  ml: [സമയം എത്രയായി, ഇപ്പോൾ സമയം എത്ര, മണി എത്രയായി, ഇപ്പോൾ മണി എത്ര, സമയം എത്ര]
+  manglish: [samayam ethra, samayam ethrayayi, mani ethrayayi, time ethra, time ethrayayi, what time is it, what is the time]
+responses:
+  - ഇപ്പോൾ സമയം {time}.
+  - സമയം {time} ആയി.

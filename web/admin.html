@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ധന · Admin</title>
+  <link rel="stylesheet" href="/static/vendor/codemirror/codemirror.css">
+  <link rel="stylesheet" href="/static/vendor/codemirror/material-darker.css">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="admin wide">
+    <header class="top">
+      <div class="brand"><span class="brand-ml">ധന</span><span class="brand-en">Admin</span></div>
+      <div class="row">
+        <a class="admin-link" href="/">← Chat</a>
+        <button type="button" class="admin-link hidden" id="logout">Log out</button>
+      </div>
+    </header>
+
+    <section class="card narrow hidden" id="login-card">
+      <h2>Admin login</h2>
+      <form class="row" id="login-form">
+        <input class="field" type="password" id="password" placeholder="Admin password" autocomplete="current-password" required>
+        <button class="btn" type="submit">Log in</button>
+      </form>
+      <p class="err" id="login-err"></p>
+    </section>
+
+    <div id="panel" class="hidden">
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab on" data-tab="skills" role="tab">Skills</button>
+        <button type="button" class="tab" data-tab="unmatched" role="tab">Not understood <span class="count" id="unmatched-count"></span></button>
+        <button type="button" class="tab" data-tab="qa" role="tab">Q&amp;A</button>
+        <button type="button" class="tab" data-tab="wake" role="tab">Wake word</button>
+      </nav>
+
+      <!-- ===== Skills ===== -->
+      <div class="split" id="tab-skills">
+        <aside class="card list">
+          <div class="row spread">
+            <h2>Skills</h2>
+            <button type="button" class="btn small" id="new-btn">+ New</button>
+          </div>
+          <form class="newform hidden" id="new-form">
+            <input class="field" id="new-name" placeholder="Name, e.g. കാലാവസ്ഥ" maxlength="100" required>
+            <input class="field" id="new-id" placeholder="ID, e.g. weather" pattern="[a-z][a-z0-9_]{1,40}" maxlength="41" required>
+            <div class="row">
+              <label class="radio"><input type="radio" name="kind" value="answer" checked> Fixed answer</label>
+              <label class="radio"><input type="radio" name="kind" value="script"> Python script</label>
+            </div>
+            <div class="row"><button class="btn small" type="submit">Create</button><button class="btn ghost small" type="button" id="new-cancel">Cancel</button></div>
+            <p class="err" id="new-err"></p>
+          </form>
+          <ul class="skills" id="skills"></ul>
+        </aside>
+
+        <section class="card editor" id="editor">
+          <p class="small-muted" id="editor-empty">Choose a skill on the left, or create a new one.</p>
+          <form id="edit-form" class="hidden" autocomplete="off">
+            <div class="row spread">
+              <div>
+                <input class="field title" id="f-name" maxlength="100" aria-label="Skill name">
+                <span class="small-muted" id="f-id"></span>
+              </div>
+              <label class="switch"><input type="checkbox" id="f-enabled"> <span>Enabled</span></label>
+            </div>
+
+            <label class="lbl" for="f-phrases">Phrases — what people say <span class="small-muted">(one per line · Malayalam and Manglish · 5–10 is best)</span></label>
+            <textarea class="field" id="f-phrases" rows="6" spellcheck="false"></textarea>
+
+            <label class="lbl" for="f-responses">Responses — what Dhana says <span class="small-muted">(one per line · picked at random · <code>{name}</code> is filled from the script)</span></label>
+            <textarea class="field" id="f-responses" rows="4" spellcheck="false"></textarea>
+
+            <details class="adv" id="adv">
+              <summary>Patterns <span class="small-muted">(advanced · regular expressions · a match always picks this skill)</span></summary>
+              <textarea class="field mono" id="f-patterns" rows="3" spellcheck="false" placeholder="e.g. \d+\s*(times|x)\s*\d+"></textarea>
+            </details>
+
+            <div class="row spread">
+              <label class="lbl">Python script <span class="small-muted">(optional · <code>def run(ctx):</code> returns a dict)</span></label>
+              <button type="button" class="btn ghost small" id="add-code">+ Add Python code</button>
+            </div>
+            <div id="code-wrap" class="hidden"><textarea id="f-code"></textarea></div>
+
+            <div class="row actions">
+              <button class="btn" type="submit" id="save">Save</button>
+              <span class="saved" id="saved"></span>
+              <span class="grow"></span>
+              <button class="btn danger ghost small" type="button" id="delete">Delete</button>
+            </div>
+            <p class="err" id="edit-err"></p>
+
+            <div class="test">
+              <label class="lbl" for="t-text">Test <span class="small-muted">(runs the saved version)</span></label>
+              <div class="row">
+                <input class="field grow" id="t-text" placeholder="Try a phrase, e.g. ഇരുപത്തഞ്ച് ഗുണം നാല്">
+                <button class="btn ghost" type="button" id="t-run">Run</button>
+              </div>
+              <div class="testout hidden" id="t-out"></div>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- ===== Not understood ===== -->
+      <section class="card hidden" id="tab-unmatched">
+        <h2>Not understood</h2>
+        <p class="small-muted">Questions Dhana could not match. Add each one as a phrase to the right skill — next time it will be understood.</p>
+        <table>
+          <thead><tr><th>When</th><th>Question</th><th>Add as phrase to</th><th></th></tr></thead>
+          <tbody id="unmatched"></tbody>
+        </table>
+      </section>
+
+      <!-- ===== Q&A import ===== -->
+      <section class="card hidden" id="tab-qa">
+        <h2>Questions &amp; answers</h2>
+        <p class="small-muted">Paste many fixed answers at once. Each question becomes something Dhana understands — also when asked
+          a little differently, in Manglish, or by voice.</p>
+
+        <h3>Collections</h3>
+        <div id="qa-cols" class="qa-cols"></div>
+
+        <h3>Add questions</h3>
+        <div class="row">
+          <label class="small-muted">Into
+            <select class="field" id="qa-target"></select></label>
+          <input class="field" id="qa-name" placeholder="New collection name, e.g. ഓഫീസ് വിവരങ്ങൾ" maxlength="80">
+        </div>
+        <textarea class="field qa-text" id="qa-text" spellcheck="false" placeholder="Q: ഓഫീസ് എപ്പോൾ തുറക്കും
+Q: office eppol thurakkum
+A: രാവിലെ ഒമ്പത് മണിക്ക് തുറക്കും.
+
+ചോദ്യം: ലൈബ്രറി എവിടെ
+ഉത്തരം: രണ്ടാം നിലയിൽ.
+
+പാർക്കിംഗ് ഉണ്ടോ ; parking undo | ഉണ്ട്, പുറകുവശത്ത്."></textarea>
+        <details class="small-muted"><summary>Formats Dhana understands</summary>
+          <ul>
+            <li><b>Q:</b> question, <b>A:</b> answer (also <b>ചോദ്യം:</b> / <b>ഉത്തരം:</b>). Several Q: lines = other ways to ask the same thing.
+              Several A: lines = Dhana picks one. A line without a prefix continues the answer above it.</li>
+            <li>One per line: <code>question | answer</code>. Several ways to ask: <code>q1 ; q2 | answer</code>.</li>
+            <li>Two columns copied from Excel or Google Sheets (question, answer) — a header row is skipped.</li>
+            <li>Asking the same question again replaces its old answer.</li>
+          </ul></details>
+        <div class="row">
+          <button type="button" class="btn ghost" id="qa-preview">Check</button>
+          <button type="button" class="btn" id="qa-save" disabled>Save</button>
+          <label class="small-muted"><input type="checkbox" id="qa-replace"> Replace everything in this collection</label>
+          <span class="small-muted" id="qa-msg"></span>
+        </div>
+        <div id="qa-problems" class="qa-problems"></div>
+        <table class="qa-table hidden" id="qa-table">
+          <thead><tr><th>#</th><th>Question(s)</th><th>Answer</th><th></th></tr></thead>
+          <tbody id="qa-rows"></tbody>
+        </table>
+      </section>
+
+      <!-- ===== Wake word ===== -->
+      <section class="card hidden" id="tab-wake">
+        <h2>Wake word — “ഹേ ധന / Hey Dhana”</h2>
+        <p class="small-muted" id="wk-model">…</p>
+
+        <h3>1 · Your voice <span class="small-muted" id="wk-pos-count"></span></h3>
+        <p class="small-muted">Press <b>Record</b>, wait for the beep, then say <b>“ഹേ ധന”</b> once. Do it 20 or more times:
+          normal, softly, from across the room, fast and slow. Everyone who will use Dhana can record. Record on each device you will use (phone, laptop).</p>
+        <div class="row"><button type="button" class="btn" id="wk-rec-pos">● Record “Hey Dhana”</button>
+          <span class="wk-level"><span id="wk-level-bar"></span></span><span class="small-muted" id="wk-rec-msg"></span></div>
+        <div class="wk-list" id="wk-pos"></div>
+
+        <h3>2 · Background sound <span class="small-muted">(optional, helps against false wake-ups)</span></h3>
+        <p class="small-muted">Record 30 seconds of the normal sound where Dhana lives — TV, fan, people talking — <b>without</b> saying “Hey Dhana”.</p>
+        <div class="row"><button type="button" class="btn ghost" id="wk-rec-bg">● Record 30 s of background</button></div>
+        <div class="wk-list" id="wk-bg"></div>
+
+        <h3>3 · Train</h3>
+        <p class="small-muted">Uses your recordings plus practice voices made with Mozhi. Takes a few minutes; Dhana keeps working meanwhile
+          and switches to the new model by itself.</p>
+        <div class="row"><button type="button" class="btn" id="wk-train">Train now</button><span class="small-muted" id="wk-train-msg"></span></div>
+        <div class="wk-progress hidden" id="wk-progress"><span id="wk-progress-bar"></span></div>
+        <pre class="test-out hidden" id="wk-log"></pre>
+
+        <h3>4 · Try it</h3>
+        <div class="row"><button type="button" class="btn ghost" id="wk-test">Start listening</button>
+          <span class="small-muted" id="wk-test-msg"></span></div>
+        <div class="wk-meter hidden" id="wk-meter"><span id="wk-meter-bar"></span><i id="wk-thr"></i></div>
+      </section>
+    </div>
+  </div>
+  <script src="/static/vendor/codemirror/codemirror.js"></script>
+  <script src="/static/vendor/codemirror/python.js"></script>
+  <script src="/static/vendor/codemirror/matchbrackets.js"></script>
+  <script src="/static/vendor/codemirror/closebrackets.js"></script>
+  <script src="/static/vendor/codemirror/active-line.js"></script>
+  <script src="/static/wake.js"></script>
+  <script src="/static/admin.js"></script>
+</body>
+</html>
