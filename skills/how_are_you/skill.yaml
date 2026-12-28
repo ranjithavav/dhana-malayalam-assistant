@@ -1,0 +1,9 @@
+id: how_are_you
+name: സുഖവിവരം
+enabled: true
+phrases:
+  ml: [സുഖമാണോ, എന്തൊക്കെയുണ്ട് വിശേഷം, സുഖം തന്നെ അല്ലേ, എങ്ങനെ ഉണ്ട്]
+  manglish: [sukhamano, enthokke und visesham, enthokke undu, how are you, engane und]
+responses:
+  - എനിക്ക് സുഖമാണ്, നന്ദി! നിങ്ങൾക്കോ?
+  - നല്ല സുഖം. നിങ്ങളുടെ വിശേഷം പറയൂ.

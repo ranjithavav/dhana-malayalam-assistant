@@ -1,0 +1,27 @@
+# Tested together on Python 3.13 + RTX 3050 (Dec 2026).
+# Install torch first (see README step 3), then:  pip install -r requirements.txt
+# Then Mozhi separately (its pins are older than these; it was tested to work with them):
+#   pip install --no-deps --ignore-requires-python https://huggingface.co/nuhmanpk/mozhi-tts/resolve/main/dist/mozhi_tts-0.8.4-py3-none-any.whl
+
+# server, skills, matching
+fastapi>=0.115
+uvicorn[standard]>=0.32
+pyyaml>=6.0
+rapidfuzz>=3.10
+itsdangerous>=2.2
+python-multipart>=0.0.12
+
+# speech recognition
+faster-whisper==1.2.1
+ctranslate2==4.9.3
+huggingface_hub==2.8.0
+numpy==2.5.5
+soundfile==0.14.0
+
+# Mozhi TTS dependencies (Mozhi itself is installed with --no-deps, see above)
+transformers==5.27.1
+onnxruntime==1.32.0
+indic-numtowords
+loguru
+rich
+ephem==4.2.1             # panchangam: sun / moon positions (MIT)

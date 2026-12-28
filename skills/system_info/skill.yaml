@@ -1,0 +1,17 @@
+id: system_info
+name: കമ്പ്യൂട്ടർ വിവരം
+enabled: true
+handler: handler.py
+phrases:
+- ബാറ്ററി എത്ര ഉണ്ട്
+- battery എത്ര ഉണ്ട്
+- ചാർജ് എത്ര ഉണ്ട്
+- ബാറ്ററി
+- ഡിസ്ക് സ്പേസ് എത്ര ഉണ്ട്
+- മെമ്മറി എത്ര ഉണ്ട്
+- battery ethra und
+- charge ethra und
+- battery level
+- disk space
+- how much memory
+responses: []

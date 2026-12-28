@@ -1,0 +1,21 @@
+id: about_dhana
+name: ധനയെ പറ്റി
+enabled: true
+phrases:
+- നീ ആരാണ്
+- നിന്റെ പേരെന്താ
+- നിന്റെ പേര് എന്താണ്
+- നിങ്ങൾ ആരാണ്
+- നീ ആരാ
+- nee aaranu
+- nee aara
+- ninte peru entha
+- ninte peru enthanu
+- who are you
+- what is your name
+- your name
+responses:
+- ഞാൻ ധന, നിങ്ങളുടെ സഹായി.
+- എന്റെ പേര് ധന. ഞാൻ എങ്ങനെയാണു നിങ്ങളെ സഹായിക്കേണ്ടത്?
+- എന്നെ അറിയില്ലേ? ഞാനാണ് ധന. നിങ്ങളുടെ മലയാളം അസിസ്റ്റന്റ്
+- ഞാനാണ് ധന.

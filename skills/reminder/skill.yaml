@@ -1,0 +1,17 @@
+id: reminder
+name: ഓർമ്മപ്പെടുത്തൽ
+enabled: true
+handler: handler.py
+phrases:
+- അഞ്ചു മിനിറ്റ് കഴിഞ്ഞ് ഓർമ്മിപ്പിക്കൂ
+- പത്ത് മിനിറ്റ് കഴിഞ്ഞ് ചായ കുടിക്കാൻ ഓർമ്മിപ്പിക്കണം
+- ഒരു മണിക്കൂർ കഴിഞ്ഞ് ഓർമ്മിപ്പിക്കൂ
+- ഓർമ്മിപ്പിക്കൂ
+- ഓർമ്മിപ്പിക്കണം
+- ഓർമ്മപ്പെടുത്തൂ
+- remind me in 10 minutes
+- remind me
+- reminder
+- anju minute kazhinju ormippikku
+- ormippikku
+responses: []

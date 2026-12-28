@@ -1,0 +1,9 @@
+id: goodbye
+name: വിട
+enabled: true
+phrases:
+  ml: [ബൈ, ശരി പിന്നെ കാണാം, പിന്നെ കാണാം, ശുഭരാത്രി, ഗുഡ് നൈറ്റ്]
+  manglish: [bye, bye bye, pinne kaanam, shari pinne kaanam, good night, see you]
+responses:
+  - ശരി, പിന്നെ കാണാം!
+  - ബൈ! നല്ലൊരു ദിവസം ആശംസിക്കുന്നു.
